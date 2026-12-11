@@ -170,3 +170,19 @@ An interactive 3D assembly viewer shows every step as an animation:
 <p><a href="../../assembly/quadruped/index.html?lang=en" target="_blank" rel="noopener">
 Open the 3D assembly viewer ↗</a></p>
 ```
+
+(jefy-in-class)=
+## In the classroom
+
+In the 2026 microcontroller programming course of the Department of Mechano-Informatics,
+The University of Tokyo, JEFY was the subject of the
+[advanced assignments](https://jsk-enshu.github.io/robot-programming/robot-programming-3-2026.html#jefy) (in Japanese).
+Here it is walking during the course (faces of people in the frame are blurred).
+
+```{raw} html
+<figure style="margin:1.5rem auto; max-width:80%;">
+  <video src="../_static/enshu_walk.mp4" poster="../_static/enshu_walk_poster.jpg" autoplay loop muted playsinline preload="metadata"
+         style="width:100%; border-radius:8px;" aria-label="JEFY walking on a classroom floor during the 2026 course"></video>
+  <figcaption style="font-size:0.9em;">JEFY walking in the advanced assignments of the 2026 microcontroller programming course</figcaption>
+</figure>
+```
