@@ -114,14 +114,14 @@ krs_bom
 (jefy-in-class)=
 ## 使用例：演習で歩かせる
 
-東京大学工学部機械情報工学科の 2026 年度マイコンプログラミング演習では、JEFY を
-[発展課題](https://jsk-enshu.github.io/robot-programming/robot-programming-3-2026.html#jefy)の題材にしました。
+東京大学工学部機械情報工学科の 2026 年度冬学期演習（知能ロボット行動プログラミング演習）では、
+3 日目「メカトロボットの製作とプログラミング」で JEFY を[発展課題](https://jsk-enshu.github.io/robot-programming/robot-programming-3-2026.html#jefy)の題材にしました。
 演習で JEFY を歩かせている様子です（映っている人の顔はぼかしています）。
 
 ```{raw} html
 <figure style="margin:1.5rem auto; max-width:80%;">
   <video src="../_static/enshu_walk.mp4" poster="../_static/enshu_walk_poster.jpg" autoplay loop muted playsinline preload="metadata"
          style="width:100%; border-radius:8px;" aria-label="2026 年度の演習で、四脚ロボット JEFY が教室の床を歩く"></video>
-  <figcaption style="font-size:0.9em;">2026 年度マイコンプログラミング演習の発展課題で JEFY を歩かせている様子</figcaption>
+  <figcaption style="font-size:0.9em;">2026 年度冬学期演習（知能ロボット行動プログラミング演習）3 日目の発展課題で JEFY を歩かせている様子</figcaption>
 </figure>
 ```
