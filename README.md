@@ -16,6 +16,10 @@ WiFi でプリエンプティブなリアルタイム OS を一から自作す�
 > **J**SK **E**ducational **F**our-legged walk**Y** robot の略です。
 > JSK は著者が所属している研究室の名称です。研究室や大学が提供する製品ではありません。
 
+東京大学工学部機械情報工学科の 2026 年度マイコンプログラミング演習で JEFY を歩かせている様子は、サポートページの
+[使用例：演習で歩かせる](https://iory.github.io/build-your-own-arduino-rtos/hardware/index.html#jefy-in-class)
+にあります。
+
 ## 書籍
 
 <a href="https://book.mynavi.jp/ec/products/detail/id=152331"><img src="docs/ja/source/_static/book_cover.jpg" alt="『つくりながら学ぶ！リアルタイムOS自作入門』の表紙" width="180" align="right"></a>
