@@ -43,13 +43,37 @@ ESP32-S3 モジュール（左の大きな四角）があります。
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 ```
 
+実物で見分けるなら、基板の白い文字（「UNO R4 **WIFI**」か「UNO R4 **MINIMA**」か）と、
+LED マトリクスの有無を見ます。
+
+::::{grid} 1 2 2 2
+:gutter: 2
+
+:::{grid-item}
+
+```{figure} ../_static/uno_r4_minima.jpg
+:name: fig-materials-uno-r4-minima
+:alt: UNO R4 Minima の実物。LED マトリクスも ESP32-S3 も無く、中央にマイコンだけが載っている
+
+**UNO R4 Minima**。LED マトリクスも ESP32-S3 も無く、真ん中のマイコン（RA4M1）が
+目立ちます。マイコンは WiFi 版と同じです
+```
+
+:::
+
+:::{grid-item}
+
 ```{figure} ../_static/uno_r4_wifi_os.jpg
 :name: fig-materials-uno-r4-wifi
-:width: 80%
+:alt: UNO R4 WiFi の実物。基板の右下の LED マトリクスに「OS」と表示している
 
-Arduino UNO R4 WiFi。基板の右下にある 12×8 の LED マトリクスが WiFi 版の目印です
-（写真は LED マトリクスに「OS」と表示したところ）
+**UNO R4 WiFi**（本書で使う方）。右下の 12×8 の LED マトリクスと、左の大きな
+金属の四角（ESP32-S3）が目印です（写真は LED マトリクスに「OS」と表示したところ）
 ```
+
+:::
+
+::::
 
 ### Arduino UNO R4 WiFi の購入先
 

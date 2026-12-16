@@ -7,6 +7,15 @@
 大部分を試せます。このページは、Minima の実機に全章を書き込んで確かめた結果です
 （2026 年 12 月、Arduino コア 1.6.0 / PlatformIO renesas-ra 1.9.0）。
 
+```{figure} ../_static/uno_r4_minima.jpg
+:name: fig-minima-board
+:width: 60%
+:alt: UNO R4 Minima の実物。基板に「UNO R4 MINIMA」と書かれ、LED マトリクスは無い
+
+UNO R4 Minima。基板に「UNO R4 MINIMA」と書いてあり、LED マトリクスはありません。
+WiFi 版の写真との見比べは {ref}`準備するもの <fig-materials-uno-r4-wifi>` にあります
+```
+
 ## まとめ
 
 - **第1〜12章と発展編（adv1〜4）は、Minima でもそのまま動きます。** コンテキスト
