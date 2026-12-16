@@ -36,6 +36,9 @@ const CHAPTERS = [
   { dir: '06_memory_protection', title: '第6章: メモリ保護' },
   { dir: '07_led_matrix', title: '第7章: LEDマトリクス可視化' },
   { dir: '07_led_matrix_v2', title: '第7章 改良版: htop 風の表示と top（書籍未掲載）' },
+  { dir: '07_serial_top', title: '第7章 シリアル版: 端末に htop 風の画面（書籍未掲載、Minima 向け）',
+    note: 'ブラウザ版の QEMU は命令をインタプリタで実行するため、実機の約 1/10 の速さしか出ません。画面の描き直しは 0.5 秒ごとではなく数秒ごとになり、'
+          + '画面を描く Shell の CPU% が 3 割ほどに見えます（実機ではほぼ 0%）。色も出ません。数字は PC のシミュレータか実機で確かめてください。' },
   { dir: '08_interpreter', title: '第8章: 簡易インタプリタ' },
   { dir: '09_integration', title: '第9章: 統合とロボット制御',
     note: 'ブラウザ版の QEMU は命令をインタプリタで実行するため、実機の約 1/10 の速さしか出ません。この章の ps が出す CPU% は、合計が 100% を少し超えることがあります。'
@@ -103,13 +106,21 @@ function setStatus(text, kind = '') {
   el.dataset.kind = kind;
 }
 
-// エスケープシーケンスのうち、画面消去（ESC[2J。07_led_matrix_v2 の top が
-// 描き直しのたびに出す）だけを解釈し、それ以外は表示せずに捨てる。
+// エスケープシーケンスのうち、画面を描き直す合図だけを解釈し、それ以外
+// （色など）は表示せずに捨てる。合図は 3 つ:
+//   ESC[2J  画面消去。07_led_matrix_v2 の top が描き直しのたびに出す
+//   ESC[H   カーソルを左上へ。07_serial_top は消去せずに、毎回ここから全画面を
+//           上書きし（行末を ESC[K で消す）、
+//   ESC[J   最後に残りを消す。そこで 1 画面ぶんが揃う
+// ブラウザ版は実機の約 1/10 の速さなので、07_serial_top の 1 画面が届くのに数秒
+// かかる。ESC[H で消してから描くと、ほとんどの時間が描きかけに見えるので、
+// ESC[H から ESC[J までは裏で組み立て、揃ってから差し替える。
 // シリアルは細切れに届くので、途中で切れたシーケンスは次の分とつなげて読む。
-const CSI_CLEAR = /\x1b\[2J/g;
+const CSI_SCREEN = /\x1b\[(2J|H|J)/;
 const CSI_ANY = /\x1b\[[0-9;?]*[@-~]/g;
 const CSI_PARTIAL = /\x1b(\[[0-9;?]*)?$/;
 let consolePending = '';
+let consoleFrame = null;   // ESC[H のあと、ESC[J が来るまでの画面（組み立て中）
 
 function appendConsole(text) {
   const el = $('console');
@@ -118,12 +129,29 @@ function appendConsole(text) {
   const partial = text.match(CSI_PARTIAL);
   consolePending = partial ? partial[0] : '';
   if (partial) text = text.slice(0, partial.index);
-  const pages = text.split(CSI_CLEAR);
-  if (pages.length > 1) el.textContent = '';
-  el.textContent += pages[pages.length - 1].replace(CSI_ANY, '');
-  if (el.textContent.length > CONSOLE_TRIM_AT) {
-    el.textContent = el.textContent.slice(-CONSOLE_KEEP);
+
+  // split に捕捉グループがあるので、[文字, 合図, 文字, 合図, ...] の順に並ぶ
+  const parts = text.split(new RegExp(CSI_SCREEN, 'g'));
+  let shown = el.textContent;
+  for (let i = 0; i < parts.length; i++) {
+    if (i % 2 === 0) {
+      const s = parts[i].replace(CSI_ANY, '');
+      if (consoleFrame !== null) consoleFrame += s;
+      else shown += s;
+    } else if (parts[i] === '2J') {
+      consoleFrame = null;
+      shown = '';
+    } else if (parts[i] === 'H') {
+      // 前の画面が ESC[J で閉じられないまま次が始まったら、そこまでを出す
+      if (consoleFrame !== null) shown = consoleFrame;
+      consoleFrame = '';
+    } else if (consoleFrame !== null) {   // ESC[J: 1 画面ぶんが揃った
+      shown = consoleFrame;
+      consoleFrame = null;
+    }
   }
+  if (shown.length > CONSOLE_TRIM_AT) shown = shown.slice(-CONSOLE_KEEP);
+  if (shown !== el.textContent) el.textContent = shown;
   if (atBottom) el.scrollTop = el.scrollHeight;
 }
 
