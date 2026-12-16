@@ -29,6 +29,7 @@ Arduino は、マイコンを載せた基板と、それに手軽に書き込む
 ```{warning}
 UNO R4 には **Minima** と **WiFi** の 2 種類があります。本書で使うのは
 LED マトリクスを搭載した **WiFi 版**です。購入時にご注意ください。
+すでに Minima をお持ちなら、どこまで試せるかを {doc}`minima` にまとめています。
 ```
 
 ```{figure} ../_static/uno_r4_minima_vs_wifi.png

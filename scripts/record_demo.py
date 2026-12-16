@@ -23,7 +23,7 @@ OUT = os.path.expanduser("~/casts")
 
 class Demo:
     def __init__(self, key, chapter, seconds, keys=(), handshake="", ready="",
-                 pre=1.5, note="", env=""):
+                 pre=1.5, note="", env="", cols=68, rows=18, monitor_dir=""):
         self.key = key
         self.chapter = chapter
         self.seconds = seconds
@@ -33,6 +33,11 @@ class Demo:
         self.pre = pre            # モニタを開いてから動かし始めるまでの間
         self.note = note
         self.env = env            # platformio.ini に env が複数ある章は、書き込む env を 1 つ選ぶ
+        self.cols = cols          # 録画する端末の大きさ
+        self.rows = rows
+        # monitor を -d <章> で開く。platformio.ini の monitor_filters を効かせたい章用
+        # （既定のフィルタは ESC を ␛ に置き換えるので、画面を描き直す章では崩れる）
+        self.monitor_dir = monitor_dir
 
 
 # (待つ秒数, 送る文字列)
@@ -70,6 +75,9 @@ DEMOS = [
          note="malloc / free のたびにヒープの区画が変わっていく"),
     Demo("adv4", "adv4_fs", 10, handshake="S", ready=r"Advanced 4", pre=2.5,
          note="Data Flash の LittleFS を mount し、boot count と中身を出す"),
+    Demo("ch07top", "07_serial_top", 34, cols=80, rows=24, monitor_dir="07_serial_top",
+         keys=[(6.0, "kill 3\n"), (6.0, "kill 2\n"), (5.0, "exec 2\n"), (2.5, "exec 3\n")],
+         note="マトリクスの代わりに端末へ htop 風の画面。kill / exec で CPU の棒と履歴が動く"),
     Demo("ch08", "08_interpreter", 18,
          keys=[(2.0, "run PRINT hello\n"), (2.5, "run FORWARD 10\n")],
          note="自作インタプリタにコマンドを流す"),
@@ -98,13 +106,17 @@ def record(demo):
 
     driver = os.path.join(OUT, f"_drive_{demo.key}.py")
     with open(driver, "w") as f:
+        monitor = "pio device monitor " + (f"-d {demo.monitor_dir}" if demo.monitor_dir
+                                           else "-b 115200")
         f.write(DRIVER.format(chapter=repr(demo.chapter), uv=repr(UV), code=repr(CODE),
+                              monitor=repr(monitor), cols=demo.cols, rows=demo.rows,
                               seconds=demo.seconds, keys=repr(list(demo.keys)),
                               handshake=repr(demo.handshake), ready=repr(demo.ready),
                               pre=demo.pre))
 
     print(f"=== recording {demo.key} ({demo.seconds}s) ===", flush=True)
-    subprocess.run(["asciinema", "rec", "--overwrite", "--cols", "68", "--rows", "18",
+    subprocess.run(["asciinema", "rec", "--overwrite",
+                    "--cols", str(demo.cols), "--rows", str(demo.rows),
                     "-c", f"python3 {driver}", cast], check=True)
     print(f"wrote {cast}  ({os.path.getsize(cast)} bytes)")
     return cast
@@ -115,8 +127,8 @@ import os, sys, time, pexpect
 os.chdir({code})
 # 親が uv run の中だと VIRTUAL_ENV が残り、pio を起動する uv run が警告を出して録画に写る
 env = {{k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}}
-c = pexpect.spawn({uv} + " run pio device monitor -b 115200", encoding="utf-8",
-                  timeout=None, dimensions=(18, 68), env=env)
+c = pexpect.spawn({uv} + " run " + {monitor}, encoding="utf-8",
+                  timeout=None, dimensions=({rows}, {cols}), env=env)
 c.logfile_read = sys.stdout
 
 def pump(sec):
