@@ -88,3 +88,29 @@ aside.sidebar.yodan > *:not(.sidebar-title) {
     margin: 1rem 0;
   }
 }
+
+/* ------------------------------------------------------------------
+   スマホでヘッダーが画面からはみ出さないようにする
+
+   pydata-sphinx-theme はサイト名を nowrap・flex-shrink: 0 で置くので、
+   サイト名が長いと右端の目次ボタンが画面の外に押し出され、ページ全体が
+   横にスクロールしてしまう（日本語版は幅 408px 未満の iPhone で起きた）。
+   ナビバーが折りたたまれる幅（992px 未満）では、サイト名を少し小さくし、
+   それでも入らなければ末尾を「…」で省く。
+   ------------------------------------------------------------------ */
+@media (max-width: 991.98px) {
+  .bd-header .navbar-header-items__start,
+  .bd-header .navbar-header-items__start > .navbar-item,
+  .bd-header .navbar-brand {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  /* 省略記号が検索ボタンに接しないよう少し空ける */
+  .bd-header .navbar-header-items__start { margin-right: 0.5rem; }
+  .bd-header .navbar-brand .logo__title {
+    min-width: 0;
+    font-size: 1rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
