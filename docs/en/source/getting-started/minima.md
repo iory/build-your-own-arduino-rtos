@@ -8,6 +8,15 @@ one, so most of the book works on it too. This page records what happened when
 every chapter was flashed onto a real Minima (December 2026, Arduino core 1.6.0 /
 PlatformIO renesas-ra 1.9.0).
 
+```{figure} ../_static/uno_r4_minima.jpg
+:name: fig-minima-board
+:width: 60%
+:alt: A real UNO R4 Minima, labelled "UNO R4 MINIMA", with no LED matrix
+
+The UNO R4 Minima. The board says "UNO R4 MINIMA" and has no LED matrix.
+{ref}`What You Need <fig-materials-uno-r4-wifi>` shows it next to the WiFi board
+```
+
 ## Summary
 
 - **Chapters 1–12 and the advanced chapters (adv1–4) run unchanged.** Context

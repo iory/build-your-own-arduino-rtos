@@ -71,6 +71,21 @@ Arduino UNO R4 WiFi が手元に無くても、実機に書き込むのと同じ
 
 ## UNO R4 Minima でもある程度試せる
 
+UNO R4 には **WiFi** と **Minima** の 2 種類があります。本書が前提にしているのは
+LED マトリクスの付いた **WiFi** です。基板の白い文字（`UNO R4 WIFI` / `UNO R4 MINIMA`）と
+LED マトリクスの有無で見分けられます。
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top"><img src="docs/ja/source/_static/uno_r4_wifi_os.jpg" alt="UNO R4 WiFi の実物。右下の LED マトリクスに「OS」と表示している" width="100%"></td>
+    <td width="50%" align="center" valign="top"><img src="docs/ja/source/_static/uno_r4_minima.jpg" alt="UNO R4 Minima の実物。LED マトリクスも ESP32-S3 も無い" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>UNO R4 WiFi</b>（本書で使う方）: LED マトリクスと ESP32-S3 あり</td>
+    <td align="center"><b>UNO R4 Minima</b>: マイコンは同じ。LED マトリクスと Wi-Fi は無し</td>
+  </tr>
+</table>
+
 LED マトリクスと Wi-Fi の無い UNO R4 Minima でも、自作 OS の本体（第1〜12章と
 発展編）はそのまま動きます。`platformio.ini` の `board` を `uno_r4_minima` に
 書き換えるだけです。動かないのは LED マトリクスの表示と第13章の Wi-Fi 版・IMU 版で、

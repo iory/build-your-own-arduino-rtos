@@ -39,13 +39,37 @@ Source: Arduino, product images on docs.arduino.cc
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 ```
 
+To tell the real boards apart, read the white label on the board ("UNO R4 **WIFI**"
+or "UNO R4 **MINIMA**") and look for the LED matrix.
+
+::::{grid} 1 2 2 2
+:gutter: 2
+
+:::{grid-item}
+
+```{figure} ../_static/uno_r4_minima.jpg
+:name: fig-materials-uno-r4-minima
+:alt: A real UNO R4 Minima, with no LED matrix and no ESP32-S3, just the microcontroller in the middle
+
+**UNO R4 Minima**. No LED matrix and no ESP32-S3; the microcontroller (RA4M1) in the
+middle stands out. It is the same microcontroller as on the WiFi board
+```
+
+:::
+
+:::{grid-item}
+
 ```{figure} ../_static/uno_r4_wifi_os.jpg
 :name: fig-materials-uno-r4-wifi
-:width: 80%
+:alt: A real UNO R4 WiFi, its LED matrix at the lower right showing "OS"
 
-The Arduino UNO R4 WiFi. The 12×8 LED matrix at the lower right of the board
-marks the WiFi variant (shown here displaying "OS")
+**UNO R4 WiFi** (the one this book uses). Look for the 12×8 LED matrix at the lower
+right and the large metal square on the left (the ESP32-S3). Shown here displaying "OS"
 ```
+
+:::
+
+::::
 
 ## Where to buy the Arduino UNO R4 WiFi
 
