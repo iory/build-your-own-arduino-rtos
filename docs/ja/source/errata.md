@@ -33,3 +33,14 @@ cd learning-os-from-arduino/docs/os-on-arduino/code
 （[#72](https://github.com/iory/build-your-own-arduino-rtos/issues/72)）。
 関数の戻り値と動作は変わりません。書籍の本文に変更はなく、
 すでに `git clone` したコードもそのまま使えます。
+
+## お知らせ: UNO R4 Minima でもある程度試せます
+
+本書は UNO R4 **WiFi** を前提にしていますが、LED マトリクスと Wi-Fi の無い
+UNO R4 **Minima** でも、自作 OS の本体（第1〜12章と発展編）はそのまま動くことを
+実機で確かめました（2026年12月16日）。`platformio.ini` の `board` を
+`uno_r4_minima` に書き換えるだけです。動かないのは LED マトリクスの表示と、
+第13章の Wi-Fi 版・IMU 版です。第7章のマトリクスの代わりに、端末へ `htop` 風の
+画面を出す `07_serial_top` も用意しました。
+
+章ごとの対応表と注意点は {doc}`getting-started/minima` にまとめています。

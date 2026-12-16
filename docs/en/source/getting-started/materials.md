@@ -25,6 +25,7 @@ Sources: Wikipedia, [Arduino](https://en.wikipedia.org/wiki/Arduino) and
 
 ```{warning}
 There are two UNO R4 variants; this book uses the **WiFi** one.
+If you already have a Minima, {doc}`minima` lists how much of the book it can run.
 ```
 
 ```{figure} ../_static/uno_r4_minima_vs_wifi.png

@@ -69,6 +69,18 @@ Arduino UNO R4 WiFi が手元に無くても、実機に書き込むのと同じ
   </tr>
 </table>
 
+## UNO R4 Minima でもある程度試せる
+
+LED マトリクスと Wi-Fi の無い UNO R4 Minima でも、自作 OS の本体（第1〜12章と
+発展編）はそのまま動きます。`platformio.ini` の `board` を `uno_r4_minima` に
+書き換えるだけです。動かないのは LED マトリクスの表示と第13章の Wi-Fi 版・IMU 版で、
+マトリクスの代わりに端末へ `htop` 風の画面を出す
+[`code/07_serial_top`](code/07_serial_top) もあります。章ごとの対応表は
+[サポートページ「UNO R4 Minima で読む」](https://iory.github.io/build-your-own-arduino-rtos/getting-started/minima.html)
+にあります。
+
+<img src="docs/ja/source/_static/ch07_serial_top.gif" alt="UNO R4 Minima の実機で 07_serial_top を動かし、kill / exec で CPU の棒と履歴グラフが動く様子" width="70%">
+
 ## 構成
 
 XLeRobot のドキュメント（Sphinx + pydata-sphinx-theme + MyST +

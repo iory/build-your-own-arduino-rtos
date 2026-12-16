@@ -33,3 +33,14 @@ computed but never used
 ([#72](https://github.com/iory/build-your-own-arduino-rtos/issues/72)).
 The function's return value and behavior are unchanged. The book's text is
 unaffected, and code you have already cloned keeps working as-is.
+
+## Notice: much of the book also runs on the UNO R4 Minima
+
+The book assumes the UNO R4 **WiFi**, but the OS itself (chapters 1–12 and the
+advanced chapters) was confirmed to run unchanged on a real UNO R4 **Minima**,
+which has no LED matrix and no Wi-Fi (December 16, 2026). Just change `board`
+in `platformio.ini` to `uno_r4_minima`. What does not work is the LED matrix
+display and the Wi-Fi and IMU versions of chapter 13. `07_serial_top` draws an
+`htop`-like screen in the terminal in place of the chapter 7 matrix.
+
+{doc}`getting-started/minima` has a chapter-by-chapter table and notes.

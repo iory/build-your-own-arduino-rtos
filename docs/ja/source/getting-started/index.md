@@ -3,6 +3,7 @@
 ```{toctree}
 :maxdepth: 1
 materials
+minima
 simulator
 arduino-ide
 platformio
