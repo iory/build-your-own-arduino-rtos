@@ -109,6 +109,7 @@ LED マトリクスに CPU の使用率が横棒で出て、シェルに `top` �
 
 {bdg-link-primary}`Amazon<https://www.amazon.co.jp/dp/4839991871>`
 {bdg-link-primary}`楽天ブックス<https://books.rakuten.co.jp/rb/18716697/>`
+{bdg-link-primary}`ヨドバシ.com<https://www.yodobashi.com/product/100000009004271524/>`
 {bdg-link-primary}`マイナビブックス<https://book.mynavi.jp/ec/products/detail/id=152331>`
 
 全国の書店でも ISBN（978-4-8399-9187-6）で注文できます。
@@ -118,6 +119,7 @@ PDF・電子書籍:
 {bdg-link-primary}`マイナビブックス（PDF直販）<https://book.mynavi.jp/ec/products/detail/id=152331>`
 {bdg-link-primary}`Kindle<https://www.amazon.co.jp/dp/B0HCN7X9PC>`
 {bdg-link-primary}`honto<https://honto.jp/isbn/9784839991876>`
+{bdg-link-primary}`ヨドバシ.com<https://www.yodobashi.com/product/100000086603437976/>`
 
 マイナビブックスのPDFは購入者情報を埋め込んだDRM付きで、購入後に
 マイページからダウンロードします。
