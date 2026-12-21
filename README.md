@@ -32,12 +32,14 @@ WiFi でプリエンプティブなリアルタイム OS を一から自作す�
   - 紙の書籍:
     [Amazon](https://www.amazon.co.jp/dp/4839991871)
     ・[楽天ブックス](https://books.rakuten.co.jp/rb/18716697/)
+    ・[ヨドバシ.com](https://www.yodobashi.com/product/100000009004271524/)
     ・[マイナビブックス](https://book.mynavi.jp/ec/products/detail/id=152331)
     ・全国の書店（ISBN 978-4-8399-9187-6 で注文可）
   - PDF・電子書籍:
     [マイナビブックス（PDF、購入後にマイページからDL）](https://book.mynavi.jp/ec/products/detail/id=152331)
     ・[Kindle](https://www.amazon.co.jp/dp/B0HCN7X9PC)
     ・[honto](https://honto.jp/isbn/9784839991876)
+    ・[ヨドバシ.com](https://www.yodobashi.com/product/100000086603437976/)
 
 <br clear="right">
 
