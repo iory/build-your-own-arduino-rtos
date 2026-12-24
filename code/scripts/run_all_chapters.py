@@ -28,7 +28,7 @@ class ChapterConfig:
 
 
 CHAPTERS: list[ChapterConfig] = [
-    ChapterConfig("00_intro", has_pio=False, note="Arduino IDE sketch (ut.ino), no PIO project"),
+    ChapterConfig("00_intro", timeout=6.0),
     ChapterConfig("01_boot", trigger="S", timeout=6.0),
     ChapterConfig("02_baremetal", timeout=8.0),
     ChapterConfig("03_context_switch", timeout=6.0),
